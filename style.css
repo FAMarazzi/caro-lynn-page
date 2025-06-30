@@ -172,7 +172,7 @@ body {
 .image-card {
   width: 300px;
   height: 400px;
-  background: url('caro-placeholder1.jpg') center/cover no-repeat;
+  background: url('hero-placeholder.jpg') center/cover no-repeat;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   transition: transform 0.5s, box-shadow 0.5s;
