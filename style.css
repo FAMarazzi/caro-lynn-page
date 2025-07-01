@@ -200,3 +200,44 @@ section h1 {
   display: inline-block;
   padding-bottom: 0.5rem;
 }
+.music-section {
+  background-color: #1b1b1b;
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.music-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: #f5f5f5;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #b04d4d;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.embed-container {
+  margin: 0 auto 2rem auto;
+  max-width: 500px;
+}
+
+.music-description {
+  font-size: 1.1rem;
+  color: #ddd;
+  margin-bottom: 2rem;
+}
+
+.music-button {
+  background-color: #b04d4d;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.music-button:hover {
+  background-color: #923c3c;
+}
+
