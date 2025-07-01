@@ -11,6 +11,7 @@ body {
   background-color: #121212;
   color: #f5f5f5;
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 /* NAVBAR */
@@ -158,29 +159,26 @@ body {
   }
 }
 
-/* GALERÍA DE IMÁGENES */
+/* FONDO ARTÍSTICO GRANDE ENTRE SECCIONES */
 
-.image-section {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
-  padding: 4rem 2rem;
-  background: #1b1b1b;
+.full-image {
+  width: 100%;
+  height: 60vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
 }
 
-.image-card {
-  width: 300px;
-  height: 400px;
-  background: url('hero-placeholder.jpg') center/cover no-repeat;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  transition: transform 0.5s, box-shadow 0.5s;
-}
-
-.image-card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+.full-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
 }
 
 /* SECCIONES */
@@ -200,6 +198,7 @@ section h1 {
   display: inline-block;
   padding-bottom: 0.5rem;
 }
+
 .music-section {
   background-color: #1b1b1b;
   padding: 5rem 2rem;
@@ -240,4 +239,3 @@ section h1 {
 .music-button:hover {
   background-color: #923c3c;
 }
-
