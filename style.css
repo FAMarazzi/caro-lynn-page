@@ -180,6 +180,30 @@ body {
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
 }
+/* GALERÍA DE IMÁGENES */
+
+.image-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 4rem 2rem;
+  background: #1b1b1b;
+}
+
+.image-card {
+  width: 300px;
+  height: 400px;
+  background: url('hero-placeholder.jpg') center/cover no-repeat;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.image-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
 
 /* SECCIONES */
 
