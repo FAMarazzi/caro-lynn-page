@@ -187,7 +187,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 2rem;
-  padding: 4rem 2rem;
+  padding: 4rem 2rem 1rem 2rem;
   background: #1b1b1b;
 }
 
@@ -221,6 +221,33 @@ section h1 {
   border-bottom: 2px solid #b04d4d;
   display: inline-block;
   padding-bottom: 0.5rem;
+}
+.about-section {
+  padding-bottom: 2rem;
+}
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-text {
+  flex: 1 1 50%;
+}
+
+.about-video {
+  flex: 1 1 45%;
+  max-width: 600px;
+  aspect-ratio: 16 / 9;
+}
+
+.about-video iframe {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .music-section {
@@ -262,4 +289,10 @@ section h1 {
 
 .music-button:hover {
   background-color: #923c3c;
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+  }
 }
