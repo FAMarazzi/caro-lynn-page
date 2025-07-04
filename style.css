@@ -164,9 +164,9 @@ body {
 .full-image {
   width: 100%;
   height: 60vh;
+  background-image: url('caro-sobremi.jpg');
+  background-position: top center; /* 👈 Ancla arriba, donde está la cabeza */
   background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   background-attachment: fixed;
   position: relative;
 }
