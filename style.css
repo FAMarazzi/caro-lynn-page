@@ -231,7 +231,6 @@ section h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 2rem;
-  align-items: center;
   justify-content: space-between;
 }
 
