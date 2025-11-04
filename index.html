@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- ========= MENÚ DE NAVEGACIÓN ========= -->
+  <!-- Escondido en pantallas chicas, aparece con el botón de hamburguesa -->
   <nav class="navbar">
     <div class="logo">Caro Lynn</div>
     <div class="menu-toggle" id="menu-toggle">&#9776;</div>
@@ -20,15 +23,17 @@
     </ul>
   </nav>
 
-  <!-- Hero section -->
+  <!-- ========= HERO SECTION ========= -->
+  <!-- La imagen de fondo se define en style.css -->
   <section class="hero">
     <div class="hero-content">
       <h1>Caro Lynn</h1>
-      <p>Cantante y profesora</p>
+      <p>Pianista, Cantante y Compositora</p>
     </div>
   </section>
 
-<!-- Sección visual tipo fondo artístico entre secciones -->
+  <!-- ========= GALERÍA DE IMÁGENES ========= -->
+  <!-- Una sección puramente visual para separar contenidos -->
   <section class="image-section">
     <div class="image-card" style="background-image: url('caro-placeholder1.jpg');"></div>
     <div class="image-card" style="background-image: url('caro-placeholder2.jpg');"></div>
@@ -37,7 +42,8 @@
     <div class="image-card" style="background-image: url('caro-placeholder5.jpg');"></div>
   </section>
 
-  <!-- Sobre mí -->
+  <!-- ========= SOBRE MÍ ========= -->
+  <!-- Texto a la izquierda, video de YouTube a la derecha -->
   <section id="sobremi" class="about-section">
   <div class="about-content">
     <div class="about-text">
@@ -57,11 +63,13 @@
     </div>
   </div>
 </section>
-<!-- Fondo visual tipo artístico -->
+<!-- ========= IMAGEN DE FONDO FIJA ========= -->
+<!-- El efecto "parallax" se logra con background-attachment: fixed en el CSS -->
 <section style="padding: 0;">
   <div class="full-image" style="background-image: url('caro-sobremi.jpg');"></div>
 </section>
 
+<!-- ========= MÚSICA ========= -->
 <section id="musica" class="music-section">
   <div class="music-content">
     <h2>Música</h2>
@@ -81,15 +89,69 @@
   </div>
 </section>
 
-  <section id="contrataciones"><h1>Contrataciones</h1></section>
-  <section id="clases"><h1>Clases</h1></section>
-  <section id="contacto"><h1>Contacto</h1></section>
+  <section id="contrataciones" class="contact-section">
+    <div class="contact-content">
+      <h2>Contrataciones</h2>
+      <p>Para eventos, colaboraciones o proyectos, podés contactarme a través de este formulario. ¡Me va a encantar ser parte de tu idea!</p>
+      <form class="contact-form">
+        <input type="text" placeholder="Tu nombre" required>
+        <input type="email" placeholder="Tu email" required>
+        <textarea placeholder="Contame un poco más..." required></textarea>
+        <button type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
 
+  <section id="clases" class="classes-section">
+    <div class="classes-content">
+      <h2>Clases de Canto</h2>
+      <p>Animate a descubrir tu voz. En mis clases, vamos a explorar juntos tu potencial, trabajando la técnica, la expresión y la confianza. Un espacio para que te conectes con vos y con la música.</p>
+      <a href="https://wa.me/TUNUMERO" class="classes-button">Consultar por WhatsApp</a>
+    </div>
+  </section>
+  <section id="contacto" class="contact-section">
+    <div class="contact-content">
+      <h2>Contacto</h2>
+      <p>Para cualquier otra consulta, podés escribirme. ¡Siempre estoy abierta a nuevas ideas y conexiones!</p>
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Spotify</a>
+      </div>
+    </div>
+  </section>
+  <!-- ========= PIE DE PÁGINA ========= -->
+  <footer class="footer">
+    <p>&copy; 2024 Caro Lynn. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ========= SCRIPTS ========= -->
+  <!-- El script del menú y el de las animaciones al scrollear -->
   <script>
     const toggle = document.getElementById('menu-toggle');
     const navLinks = document.getElementById('nav-links');
     toggle.addEventListener('click', () => {
       navLinks.classList.toggle('active');
+    });
+
+    // Animación de fade-in para las secciones al scrollear
+    const sections = document.querySelectorAll('section');
+    const options = {
+      root: null,
+      threshold: 0.1,
+      rootMargin: "0px"
+    };
+    const observer = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, options);
+    sections.forEach(section => {
+      observer.observe(section);
     });
   </script>
 </body>
