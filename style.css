@@ -14,7 +14,8 @@ body {
   overflow-x: hidden;
 }
 
-/* NAVBAR */
+/* === NAVBAR === */
+/* La barrita de arriba que nos sigue a todos lados */
 
 .navbar {
   display: flex;
@@ -106,7 +107,8 @@ body {
   }
 }
 
-/* HERO SECTION */
+/* === HERO SECTION === */
+/* La primera pantalla que ves al entrar, con la foto grande */
 
 .hero {
   position: relative;
@@ -139,13 +141,15 @@ body {
 
 .hero h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 3rem;
+  font-size: 4rem;
   margin-bottom: 1rem;
+  letter-spacing: 2px;
 }
 
 .hero p {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   color: #ddd;
+  font-weight: 300;
 }
 
 @keyframes fadeInUp {
@@ -159,7 +163,8 @@ body {
   }
 }
 
-/* FONDO ARTÍSTICO GRANDE ENTRE SECCIONES */
+/* === IMAGEN DE FONDO CON EFECTO PARALLAX === */
+/* La imagen que se queda quieta mientras scrolleás */
 
 .full-image {
   padding-top: 1rem;
@@ -181,7 +186,8 @@ body {
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
 }
-/* GALERÍA DE IMÁGENES */
+/* === GALERÍA DE IMÁGENES === */
+/* Las fotitos que aparecen una al lado de la otra */
 
 .image-section {
   display: flex;
@@ -206,15 +212,21 @@ body {
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
 }
 
-/* SECCIONES */
+/* === ESTILO GENERAL DE LAS SECCIONES === */
+/* Para que todas se vean parecidas */
 
 section {
-  padding: 2.5rem 2rem 1rem 2rem; /* arriba, derecha, abajo, izquierda */
-  min-height: 100vh;
+  padding: 4rem 2rem;
   background: #121212;
-  scroll-margin-top: 40px;
+  scroll-margin-top: 70px; /* Para que el navbar no tape el título */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
-section h1 {
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+section h1, section h2 {
   font-family: 'Playfair Display', serif;
   font-size: 2.5rem;
   color: #f5f5f5;
@@ -297,4 +309,113 @@ section h1 {
   .about-content {
     flex-direction: column;
   }
+}
+
+/* Clases */
+.classes-section {
+  text-align: center;
+}
+
+.classes-button {
+  background-color: #b04d4d;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.classes-button:hover {
+  background-color: #923c3c;
+}
+/* === FORMULARIO DE CONTACTO === */
+
+.contact-section {
+  background-color: #1b1b1b;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+.contact-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: #f5f5f5;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #b04d4d;
+  display: inline-block;
+  padding-bottom: 0.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #f5f5f5;
+  padding: 1rem;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.contact-form button {
+  background: #b04d4d;
+  color: #f5f5f5;
+  border: none;
+  padding: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #923c3c;
+}
+
+.social-links {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social-links a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #b04d4d;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #1b1b1b;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* === ANIMACIÓN DE FADE-IN AL SCROLLEAR === */
+/* Para que las secciones aparezcan suavemente */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
